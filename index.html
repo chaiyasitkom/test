@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XCMG | โปรแกรมประมาณการต้นทุนสลิง</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#eef2f6;color:#17283b}main{max-width:960px;margin:auto;padding:20px}header{padding:24px;background:#13283d;color:white;border-radius:18px}h1{font-size:clamp(23px,4vw,32px);margin:0}h2{font-size:20px;margin:0 0 16px}p{margin:8px 0}section{background:white;padding:20px;border-radius:16px;margin-top:16px;border:1px solid #dbe2e9}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.tile{background:#f1f5f9;border-radius:12px;padding:12px;overflow-wrap:anywhere}.tile small{display:block;color:#506278}.tile strong{display:block;font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums}label{display:block;font-weight:600;margin-bottom:5px}input,select,button{font:inherit}input:not([type=range]),select{width:100%;border:1px solid #aab8c5;border-radius:9px;padding:11px;background:white;color:#17283b}input[type=range]{width:100%;accent-color:#146ba1}.depth{display:grid;grid-template-columns:1fr 100px;gap:15px;align-items:center}.muted{color:#52667a;font-size:13px}.warning{border-left:4px solid #c28b18;background:#fff7e0;padding:12px;border-radius:6px;font-size:14px}.error{color:#a52323;font-weight:600}button{border:0;border-radius:9px;background:#173951;color:white;padding:10px 18px;cursor:pointer}svg{width:100%;max-height:270px;display:block;margin:12px auto}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px;border-bottom:1px solid #e0e6ec;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#f1f5f9}.selected{background:#e6f2fa}.bar{height:10px;background:#e1e7ed;border-radius:8px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;background:#2478a4;height:100%;border-radius:8px}.line{display:flex;justify-content:space-between;gap:12px}.modelnote{min-height:24px}footer{color:#53677a;font-size:13px;margin:18px 0}@media(max-width:550px){main{padding:10px}section,header{padding:15px}.grid{gap:10px}.stats .tile{padding:8px}.tile small{font-size:12px}}@media print{body{background:white}button,input[type=range]{display:none}section{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><small>BORED PILE • MAIN WINCH</small><h1>โปรแกรมประมาณการต้นทุนสลิง</h1><p>XCMG XR180D-II / XR220D-II</p></header>
+<section><h2>01 / ตั้งค่ารถเจาะ</h2>
+<label for="model">รุ่นรถเจาะ</label><select id="model"><option value="180">XR180D-II</option><option value="220" selected>XR220D-II</option></select>
+<div class="stats"><div class="tile"><small>ขนาดสลิงอ้างอิง</small><strong id="dia"></strong></div><div class="tile"><small>ความลึกสูงสุด</small><strong id="max"></strong></div><div class="tile"><small>สลิงอ้างอิง</small><strong id="baseOut"></strong></div></div>
+<label for="depth">ความลึกเจาะ (เมตร)</label><div class="depth"><input id="range" type="range" min="0" max="67" value="62" step="1" aria-label="เลื่อนปรับความลึกเจาะ"><input id="depth" type="number" min="0" max="67" step="any" value="62"></div>
+<svg viewBox="0 0 360 245" role="img" aria-label="ภาพจำลองรถเจาะและความลึก ไม่ใช่แบบวิศวกรรม">
+<rect x="12" y="80" width="118" height="30" rx="5" id="body" fill="#c69b24"/><rect x="20" y="55" width="36" height="28" rx="3" fill="#60778c"/><rect x="24" y="59" width="27" height="17" fill="#c2e1f7"/><rect x="5" y="110" width="136" height="14" rx="7" fill="#34495e"/><rect id="mast" x="143" y="20" width="13" height="104" rx="3" fill="#c69b24"/><path d="M110 80L147 42L147 57L121 95Z" fill="#8191a0"/><circle cx="95" cy="91" r="12" fill="#52697d" stroke="#a9b5bf" stroke-width="3"/><circle cx="150" cy="20" r="7" fill="#52697d"/><circle cx="175" cy="20" r="7" fill="#52697d"/><path d="M0 125H154M196 125H360" stroke="#937553" stroke-width="2"/><path d="M0 127H154V233H0ZM196 127H360V233H196Z" fill="#e8decb"/><path d="M154 125V233H196V125" fill="none" stroke="#937553" stroke-dasharray="4 3"/><rect x="135" y="62" width="52" height="18" rx="3" fill="#8191a0"/><path id="rope" fill="none" stroke="#bd3030" stroke-width="2.5"/><rect id="tool" x="168" width="24" height="13" rx="2" fill="#60778c"/><path id="measure" fill="none" stroke="#506278"/><text x="235" y="170" font-size="19" font-weight="bold" fill="#17283b" id="depthLabel"></text><text x="235" y="187" font-size="11" fill="#506278">ความลึกเจาะ</text><text x="8" y="16" font-size="12" fill="#17283b" id="modelLabel"></text><text x="8" y="35" font-size="12" fill="#bd3030" id="ropeLabel"></text><text x="225" y="25" font-size="11" fill="#506278">สลิงประมาณการ</text><text x="225" y="47" font-size="20" font-weight="bold" fill="#17283b" id="estimateLabel"></text><text x="180" y="243" text-anchor="middle" font-size="10" fill="#506278">ภาพจำลอง ไม่ใช่สัดส่วนจริง</text></svg>
+<div class="grid"><div><label for="price">ราคาสลิง (บาท/เมตร)</label><input id="price" type="number" min="0" step="any" value="1500"></div><div><label for="extra">เผื่อความยาวเพิ่ม (เมตร)</label><input id="extra" type="number" min="0" step="any" value="0"></div><div><label for="base">ความยาวสลิงอ้างอิง (เมตร)</label><input id="base" type="number" min="0" step="any" value="115"></div><div><label for="custom">ความยาวที่จะซื้อ (เมตร)</label><input id="custom" type="number" min="0" step="any" placeholder="110"></div></div>
+<p class="muted modelnote" id="modelnote"></p><p id="status" class="error" role="status"></p>
+</section><section><h2>02 / ประมาณการต้นทุน</h2><div class="tile"><small>ความยาวประมาณการ (ไม่ใช่ความยาวขั้นต่ำที่ปลอดภัย)</small><strong id="estimate"></strong></div>
+<div class="grid" style="margin:12px 0"><div class="tile"><small>ต้นทุนสลิงที่เลือก</small><strong id="cost"></strong></div><div class="tile"><small>เงินที่ประหยัดได้ (ค่าติดลบคือจ่ายเพิ่ม)</small><strong id="saving"></strong></div><div class="tile"><small>ส่วนต่างความยาว</small><strong id="shorter"></strong></div><div class="tile"><small>ส่วนต่างต้นทุน</small><strong id="percent"></strong></div></div>
+<div class="line"><span>ต้นทุนอ้างอิง</span><b id="orig"></b></div><div class="bar"><i style="width:100%;background:#8191a0"></i></div><div class="line"><span>ต้นทุนที่เลือก</span><b id="chosen"></b></div><div class="bar"><i id="bar"></i></div>
+<button id="reset">รีเซ็ตค่าเริ่มต้น</button> <button id="print">พิมพ์ / PDF</button>
+</section><section><h2>03 / ตารางเปรียบเทียบทั้ง 2 รุ่น</h2><div class="tablewrap"><table><thead><tr><th>ความลึก (ม.)</th><th>XR180D-II (ม.)</th><th>XR220D-II (ม.)</th></tr></thead><tbody id="rows"></tbody></table></div><p class="muted">ปรับตามความยาวอ้างอิงของแต่ละรุ่นและระยะเผื่อที่กรอก</p></section>
+<section><h2>04 / ข้อจำกัดและความปลอดภัย</h2><div class="warning"><b>ใช้ประเมินงบประมาณเท่านั้น ห้ามใช้เป็นคำสั่งตัดสลิง</b><p>สูตรสมมติให้ความยาวลดลง 1 เมตรต่อความลึกที่ลดลง 1 เมตร: ความยาวอ้างอิง − ความลึกสูงสุด + ความลึกที่เลือก + ระยะเผื่อ แล้วปัดขึ้นเป็นเมตร โดยยังไม่ยืนยันความสัมพันธ์จริงของระบบ Kelly Bar</p><p>XR180D-II: ค่าเริ่มต้น 96 เมตรมาจากข้อมูลอ้างอิงของ XR180D ไม่ใช่ค่าที่ตรวจยืนยันตรงรุ่น II; ขนาด 28 มม. ต้องตรวจตามคู่มือและหมายเลขเครื่องก่อนจัดซื้อ ส่วน XR220D-II ใช้ข้อมูลอ้างอิง 30 มม. × 115 เมตรจากการสนทนาก่อนหน้า</p><p>ก่อนเปลี่ยนหรือลดความยาวสลิง ให้ผู้ผลิตหรือช่างผู้มีคุณสมบัติตรวจระยะเดินสลิงจริง จำนวนรอบคงเหลือขั้นต่ำบนกว้าน หัวจับสลิง ขนาดและชนิด Kelly Bar และสเปกสลิงตามหมายเลขเครื่อง หากยังไม่ยืนยัน ให้ใช้ความยาวตามผู้ผลิต</p></div></section>
+<footer>โปรแกรมประมาณการต้นทุน • ทำงานบนเบราว์เซอร์โดยไม่ต้องใช้เซิร์ฟเวอร์ • ไม่ส่งข้อมูลที่กรอกออกจากเครื่อง</footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const models={"180":{dia:28,max:60,base:96,price:1500,color:"#0284c7"},"220":{dia:30,max:67,base:115,price:1500,color:"#c69b24"}};
+let current="220";
+const num=id=>$(id).value.trim()===""?NaN:Number($(id).value);
+const fmt=x=>Number.isFinite(x)?x.toLocaleString("th-TH",{maximumFractionDigits:2}):"—";
+const put=(id,value)=>{$(id).textContent=value};
+const estimate=(m,d,e)=>Math.ceil(m.base-m.max+d+e);
+function render(){
+ const m=models[current],d=num("depth"),p=num("price"),e=num("extra"),b=num("base"),manual=$("custom").value.trim()!=="";
+ m.base=b;m.price=p;
+ const ok=Number.isFinite(d)&&d>0&&d<=m.max&&Number.isFinite(p)&&p>=0&&Number.isFinite(e)&&e>=0&&Number.isFinite(b)&&b>m.max;
+ const est=ok?estimate(m,d,e):NaN,l=manual?num("custom"):est,valid=ok&&Number.isFinite(l)&&l>0;
+ put("dia",m.dia+" มม.");put("max",m.max+" ม.");put("baseOut",fmt(b)+" ม.");
+ $("depth").max=m.max;$("range").max=m.max;$("range").value=Number.isFinite(d)?Math.max(0,Math.min(m.max,d)):0;
+ $("custom").placeholder=Number.isFinite(est)?String(est):"";
+ put("modelnote",current==="180"?"96 เมตรเป็นค่าอ้างอิง XR180D ยังไม่ยืนยันตรงรุ่น II":"115 เมตรเป็นค่าอ้างอิง XR220D-II");
+ put("status",!valid?"ตรวจสอบค่าที่กรอก: ความลึกต้องมากกว่า 0 และไม่เกินพิกัด ราคาและระยะเผื่อต้องไม่ติดลบ ความยาวอ้างอิงต้องมากกว่าพิกัดความลึก และความยาวที่จะซื้อต้องมากกว่า 0":l<est?"เตือน: ความยาวที่เลือกต่ำกว่าค่าประมาณการ และค่าประมาณการไม่ใช่ค่ารับรองความปลอดภัย":"");
+ put("estimate",fmt(est)+" ม.");put("cost",fmt(valid?l*p:NaN)+" ฿");put("saving",fmt(valid?(b-l)*p:NaN)+" ฿");put("shorter",fmt(valid?b-l:NaN)+" ม.");put("percent",fmt(valid?(b-l)/b*100:NaN)+"%");put("orig",fmt(ok?b*p:NaN)+" บาท");put("chosen",fmt(valid?l*p:NaN)+" บาท");
+ $("bar").style.width=(valid?Math.min(100,l/b*100):0)+"%";
+ $("body").setAttribute("fill",m.color);$("mast").setAttribute("fill",m.color);
+ const y=125+Math.max(0,Math.min(m.max,Number.isFinite(d)?d:0))*90/m.max;
+ $("rope").setAttribute("d","M95 79 L150 13 L175 13 Q180 13 180 24 L180 "+Math.max(90,y-13));$("tool").setAttribute("y",Math.max(90,y-13));$("measure").setAttribute("d","M211 125H224M218 125V"+y+"M211 "+y+"H224");
+ put("depthLabel",fmt(d)+" ม.");put("modelLabel","XR"+current+"D-II");put("ropeLabel","Ø "+m.dia+" mm");put("estimateLabel",fmt(est)+" ม.");
+ $("rows").replaceChildren();for(const dep of [25,30,35,40,45,50,55,60,62,65,67]){const tr=document.createElement("tr");if(dep===d)tr.className="selected";const vals=[dep,...["180","220"].map(k=>{const x=models[k];return dep>x.max?"เกินพิกัด":!Number.isFinite(e)||e<0||!Number.isFinite(x.base)||x.base<=x.max?"—":fmt(estimate(x,dep,e));})];for(const v of vals){const td=document.createElement("td");td.textContent=v;tr.appendChild(td)}$("rows").appendChild(tr)}
+}
+$("model").addEventListener("change",()=>{current=$("model").value;const m=models[current];$("base").value=Number.isFinite(m.base)?m.base:"";$("price").value=Number.isFinite(m.price)?m.price:"";if(num("depth")>m.max)$("depth").value=m.max;$("custom").value="";render()});
+$("range").addEventListener("input",()=>{$("depth").value=$("range").value;render()});
+for(const id of ["depth","price","extra","base","custom"])$(id).addEventListener("input",render);
+$("reset").addEventListener("click",()=>{Object.assign(models["180"],{base:96,price:1500});Object.assign(models["220"],{base:115,price:1500});current="220";$("model").value=current;$("depth").value=62;$("base").value=115;$("price").value=1500;$("extra").value=0;$("custom").value="";render()});
+$("print").addEventListener("click",()=>window.print());render();
+</script></body></html>
